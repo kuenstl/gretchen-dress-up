@@ -7,6 +7,7 @@ const TUFT_SIZE := 92.0
 const FOAM_SIZE := 118.0
 const BURR_SIZE := 92.0
 const BURR_PICTURES: PackedStringArray = ["blatt_1", "klette", "blatt_2", "zweigerl"]
+const TUFT_PICTURES: PackedStringArray = ["zottel_dunkel", "zottel_silber", "zottel_rot", "zottel_kopf", "zottel_ohr"]
 const FRINGES: PackedStringArray = ["franse_links", "franse_rechts", "franse_bart"]
 ## Where the scissors have to go, on the whole dog.
 const FRINGE_CENTRES: PackedVector2Array = [Vector2(976, 376), Vector2(1144, 376), Vector2(1060, 684)]
@@ -116,19 +117,40 @@ func _add(index: int, picture: String, width: float, turn: float) -> TextureRect
 	return rect
 
 
-## Tufts have the colour of the fur below them.
+## Tufts have the colour of the fur below them: the picture whose colour comes closest is taken.
 func _coat_colours() -> PackedStringArray:
-	var body := Art.pixels(Art.texture("koerper"), Fur.GRID)
 	var head_grid := Vector2i((Gretchen.HEAD_SIZE / Fur.CELL).round())
-	var head := Art.pixels(Art.texture("kopf"), head_grid)
+	var body := Art.pixels(Art.texture("koerper"), Fur.GRID)
+	var tail := Art.pixels(Art.texture("schwanz"), Fur.GRID)
+	var on_head: Array[Image] = []
+	for picture: String in ["ohr_links", "ohr_rechts", "kopf"]:
+		on_head.append(Art.pixels(Art.texture(picture), head_grid))
+	var tuft_colours: Array[Color] = []
+	for tuft in TUFT_PICTURES:
+		# Low in the middle there is only fur, no outline.
+		tuft_colours.append(Art.pixels(Art.texture(tuft), Vector2i(12, 12)).get_pixel(6, 10))
 	var names: PackedStringArray = []
 	for i in _fur.cells.size():
-		var colour := Color(0.49, 0.33, 0.2)
+		var colour := Color.TRANSPARENT
+		# At the edge there is mostly outline, so the colour is taken from a little further inside.
+		var inside := _fur.centre(i) - _fur.directions[i] * Fur.CELL
+		var cell := Vector2i((inside / Fur.CELL).floor()).clamp(Vector2i.ZERO, Fur.GRID - Vector2i.ONE)
 		if _fur.parts[i] == Fur.Part.BODY:
-			colour = body.get_pixelv(_fur.cells[i])
-		elif _fur.parts[i] == Fur.Part.HEAD:
-			var at := Vector2i(((_fur.centre(i) - Gretchen.HEAD_POSITION) / Fur.CELL).floor()).clamp(Vector2i.ZERO, head_grid - Vector2i.ONE)
-			colour = head.get_pixelv(at)
-		var light := colour.get_luminance() if colour.a > 0.5 else 0.3
-		names.append("zottel_dunkel" if light < 0.44 else ("zottel_mittel" if light < 0.66 else "zottel_hell"))
+			colour = body.get_pixelv(cell)
+		elif _fur.parts[i] == Fur.Part.TAIL:
+			colour = tail.get_pixelv(cell)
+		else:
+			var at := Vector2i(((inside - Gretchen.HEAD_POSITION) / Fur.CELL).floor()).clamp(Vector2i.ZERO, head_grid - Vector2i.ONE)
+			for picture in on_head:
+				if colour.a < 0.5:
+					colour = picture.get_pixelv(at)
+		var best := 0
+		for k in tuft_colours.size():
+			if _difference(colour, tuft_colours[k]) < _difference(colour, tuft_colours[best]):
+				best = k
+		names.append(TUFT_PICTURES[best])
 	return names
+
+
+func _difference(one: Color, other: Color) -> float:
+	return Vector3(one.r, one.g, one.b).distance_squared_to(Vector3(other.r, other.g, other.b))

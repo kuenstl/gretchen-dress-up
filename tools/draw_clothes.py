@@ -64,10 +64,10 @@ def body_clothes():
     svg("lederhose", *DOG, top(WHITE, checks, checks, WHITE) + shape(shorts, "#8a5a35", sewing) + braces + cross
         + path("M330 660 C380 640 430 640 470 660 L462 740 C420 756 380 756 336 740Z", "#9d6b42", LINE, 9) + heart(400, 700, 50, GREEN) + buttons([(622, 606), (640, 826)], YELLOW, 16))
 
-    loden = "#8b9691"
-    svg("janker", *DOG, top(loden, hairs([(800, 720, 340, 160)], 70, "#7a8580", 100, (14, 26), 5, 71), hairs([(960, 830, 60, 70)], 14, "#7a8580", 100, (14, 26), 5, 72), DARK_GREEN)
-        + shape("M610 730 H770 V850 H610Z", loden, path("M600 740 H780", "none", DARK_GREEN, 44)) + buttons([(690, 756)], "#e8d3ac", 13)
-        + path("M1166 690 C1150 780 1120 850 1066 922", "none", LINE, 42) + path("M1166 690 C1150 780 1120 850 1066 922", "none", DARK_GREEN, 22)
+    loden = "#5f7d54"
+    svg("janker", *DOG, top(loden, hairs([(800, 720, 340, 160)], 70, "#4d6845", 100, (14, 26), 5, 71), hairs([(960, 830, 60, 70)], 14, "#4d6845", 100, (14, 26), 5, 72), RED)
+        + shape("M610 730 H770 V850 H610Z", loden, path("M600 740 H780", "none", RED, 44)) + buttons([(690, 756)], "#e8d3ac", 13)
+        + path("M1166 690 C1150 780 1120 850 1066 922", "none", LINE, 42) + path("M1166 690 C1150 780 1120 850 1066 922", "none", RED, 22)
         + buttons([(1108, 740), (1090, 806), (1056, 864)], "#e8d3ac", 14))
 
     cape = ("M1000 560 C820 520 560 500 380 520 C260 540 150 600 60 720 C96 730 110 750 104 790 C150 780 176 800 180 840 C230 820 262 836 280 880 "

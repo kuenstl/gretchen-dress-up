@@ -9,7 +9,9 @@ RED, DARK_RED, WHITE, YELLOW = "#d8453b", "#a3352f", "#fffdf6", "#ffd95a"
 GREEN, DARK_GREEN, LEAF = "#4c8a4a", "#2f6a35", "#74ab62"
 WOOD, DARK_WOOD, LIGHT_WOOD = "#a4683a", "#6b4226", "#e2ad6e"
 PINK, VIOLET, SKY, STEEL = "#f19bb4", "#9a6fc0", "#a9dcee", "#c9d3d8"
-BACK, COAT, CREAM, EAR = "#7d5434", "#b17c47", "#ecca97", "#6e4729"
+# The colours of the real Gretchen: slate back, silver sides, reddish beard and paws, light shaggy head.
+BACK, COAT, CREAM, EAR = "#57535a", "#8f8b8c", "#dfa871", "#9a7a5c"
+CROWN, STRAND, BRIDGE = "#c9b79f", "#efe5d6", "#403938"
 
 _ids = 0
 

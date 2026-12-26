@@ -37,7 +37,7 @@ def care():
     """Small things on her fur. They are scattered by the game."""
     rng = random.Random(5)
     edge = "M22 112 C14 84 8 60 22 30 C34 50 40 58 46 66 C44 40 52 20 72 6 C76 30 80 46 86 62 C94 46 108 34 128 28 C124 56 130 84 120 112"
-    for name, main, light, dark in (("zottel_dunkel", BACK, "#a97b50", "#5d3b22"), ("zottel_mittel", COAT, "#dcae74", "#8d5f35"), ("zottel_hell", CREAM, "#fbe6c2", "#c99b62")):
+    for name, main, light, dark in (("zottel_dunkel", BACK, "#8d8a92", "#37343a"), ("zottel_silber", COAT, "#c4bfbd", "#6b676b"), ("zottel_rot", CREAM, "#f8d9b4", "#b67c43"), ("zottel_kopf", CROWN, STRAND, "#9d8a72"), ("zottel_ohr", EAR, "#cdb394", "#6b5039")):
         tuft = path(edge + " C110 142 34 142 22 118Z", main, None) + path(edge, "none", LINE, 9)
         # The lower edge has no line, so the tuft grows out of the fur.
         tuft += path("M40 104 C36 84 34 70 32 58 M72 104 C70 74 72 50 74 32 M104 104 C108 84 112 70 116 52", "none", dark, 6) + path("M56 110 C54 96 54 88 54 80 M90 110 C92 96 94 88 96 80", "none", light, 6)
@@ -66,14 +66,14 @@ def care():
     svg("funkeln", 128, 128, path("M64 8 C70 46 82 58 120 64 C82 70 70 82 64 120 C58 82 46 70 8 64 C46 58 58 46 64 8Z", YELLOW, LINE, 8))
     svg("schein", 128, 128, path("M64 14 C68 50 78 60 114 64 C78 68 68 78 64 114 C60 78 50 68 14 64 C50 60 60 50 64 14Z", "#fff", None))
     svg("luft", 200, 60, path("M14 30 C50 6 80 54 116 30 S170 14 186 26", "none", "#fff", 12, 'opacity=".9"'))
-    svg("haarschnipsel", 80, 50, path("M10 12 C24 20 30 34 28 42 M34 8 C46 18 52 30 50 42 M58 10 C68 18 72 28 72 38", "none", "#c99b62", 9))
+    svg("haarschnipsel", 80, 50, path("M10 12 C24 20 30 34 28 42 M34 8 C46 18 52 30 50 42 M58 10 C68 18 72 28 72 38", "none", "#9d8a72", 9))
     # Hair that has grown too long, on the head picture.
-    long_ = path(fur([(214, 330), (270, 296), (336, 322), (344, 400), (320, 448), (276, 456), (232, 440), (212, 390)], 20, 30, .2, 91), CREAM, LINE, 9)
-    long_ += hairs([(278, 370, 40, 40)], 16, "#c99b62", 95, (24, 44), seed=92)
+    long_ = path(fur([(214, 330), (270, 296), (336, 322), (344, 400), (320, 448), (276, 456), (232, 440), (212, 390)], 20, 30, .2, 91), CROWN, LINE, 9)
+    long_ += hairs([(278, 372, 44, 52)], 18, STRAND, 98, (30, 54), 7, seed=92) + hairs([(278, 372, 44, 52)], 12, "#9d8a72", 98, (28, 48), seed=95)
     svg("franse_links", 720, 760, long_)
     svg("franse_rechts", 720, 760, move(long_, 720, 0, 0, 1, -1))
     beard = path(fur([(300, 620), (420, 620), (450, 680), (420, 736), (366, 744), (310, 738), (272, 684)], 14, 30, .2, 93), CREAM, LINE, 10) + path("M296 640 C300 606 420 606 424 640Z", CREAM, None)
-    beard += hairs([(360, 670, 50, 34)], 18, "#c99b62", 90, (26, 46), seed=94)
+    beard += hairs([(360, 670, 50, 34)], 18, "#b67c43", 90, (26, 46), seed=94)
     svg("franse_bart", 720, 760, beard)
 
 

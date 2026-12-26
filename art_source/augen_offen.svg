@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="760" viewBox="0 0 720 760">
 <g stroke-linecap="round" stroke-linejoin="round">
-<ellipse cx="282" cy="388" rx="31" ry="31" fill="#33211c" /><ellipse cx="292" cy="376" rx="11" ry="11" fill="#fff" /><ellipse cx="271" cy="398" rx="6" ry="6" fill="#fff" /><ellipse cx="438" cy="388" rx="31" ry="31" fill="#33211c" /><ellipse cx="448" cy="376" rx="11" ry="11" fill="#fff" /><ellipse cx="427" cy="398" rx="6" ry="6" fill="#fff" />
+<ellipse cx="282" cy="388" rx="31" ry="31" fill="#6b4020" /><ellipse cx="282" cy="387" rx="23" ry="23" fill="#2a1a14" /><ellipse cx="282" cy="388" rx="31" ry="31" fill="none" stroke="#33211c" stroke-width="6" /><ellipse cx="292" cy="376" rx="11" ry="11" fill="#fff" /><ellipse cx="271" cy="398" rx="6" ry="6" fill="#fff" /><ellipse cx="438" cy="388" rx="31" ry="31" fill="#6b4020" /><ellipse cx="438" cy="387" rx="23" ry="23" fill="#2a1a14" /><ellipse cx="438" cy="388" rx="31" ry="31" fill="none" stroke="#33211c" stroke-width="6" /><ellipse cx="448" cy="376" rx="11" ry="11" fill="#fff" /><ellipse cx="427" cy="398" rx="6" ry="6" fill="#fff" />
 </g>
 </svg>

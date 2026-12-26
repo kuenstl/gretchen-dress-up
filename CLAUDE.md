@@ -13,6 +13,8 @@ The developer works on Ubuntu.
 - Original art only. No existing characters or brands.
 
 ## Design for age 7
+- Gretchen is a real dog and looks like her: slate back, silver sides, dark tail and nose bridge, reddish beard and paws, light shaggy
+  hair on her head. The colours are in `tools/draw_lib.py`. Photos of her or the family never go into the repository.
 - All player-facing text is simple **Austrian** German (Gatsch, Haube, Kasten, Mascherl, Leiberl, Patschen, Packerl, beuteln).
 - The look is **Austrian, not Bavarian**: red-white-red, green and wood. No blue-and-white checks.
 - Everything she can tap has a thick lower edge or is yellow. Plain boxes have a thin border. Yellow also means "chosen" or "useful now".
