@@ -15,10 +15,10 @@ dest_files=["res://.godot/imported/buerste.png-1f9126f0683ab46d575c8e849143a4bd.
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/high_quality_mode=0
-compress/lossy_quality=0.7
+compress/lossy_quality=0.9
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

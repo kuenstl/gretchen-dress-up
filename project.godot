@@ -50,6 +50,8 @@ theme/custom="res://scenes/ui/theme.tres"
 [importer_defaults]
 
 texture={
+"compress/lossy_quality": 0.9,
+"compress/mode": 1,
 "mipmaps/generate": true,
 "process/size_limit": 2048
 }
