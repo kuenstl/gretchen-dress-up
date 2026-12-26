@@ -97,7 +97,6 @@ Eigene Aufnahmen gehen genauso (`.ogg`, `.mp3` oder `.wav`). Sie werden nie ver�
 | `bad_schere` | Sie sieht ja nichts! Schneid die langen Haare ab! |
 | `bad_leckerli` | Brav, Gretchen! Gib ihr ein Leckerli! |
 | `bad_fertig` | Sauber und flauschig! Gretchen ist fertig. |
-| `mit_erwachsenen` | Mit Erwachsenen |
 | `packerl_zu` | Ein Packerl für Gretchen! Mach es auf! |
 | `packerl_offen` | Das hängt jetzt in deinem Kasten! |
 | `noch_eingepackt` | Noch eingepackt! Bade Gretchen, dann bekommst du ein Packerl. |

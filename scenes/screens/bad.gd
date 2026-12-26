@@ -8,8 +8,6 @@ const TOOLS: PackedStringArray = ["buerste", "brause", "shampoo", "handtuch", "f
 const STEP_TOOLS: PackedStringArray = ["buerste", "brause", "shampoo", "brause", "handtuch", "foehn", "kamm", "schere", "leckerli"]
 const STEP_TEXTS: PackedStringArray = ["bad_blaetter", "bad_nass", "bad_shampoo", "bad_abbrausen", "bad_handtuch", "bad_foehn",
 	"bad_kamm", "bad_schere", "bad_leckerli", "bad_fertig"]
-## In real life a grown-up helps with these.
-const ADULT_STEPS: Array[Step] = [Step.DRY, Step.TRIM]
 ## The part of a picture (320x400) that touches the fur, and where it is seen from the finger.
 const TIPS: Dictionary[String, Vector2] = {
 	"buerste": Vector2(160, 120), "brause": Vector2(150, 110), "shampoo": Vector2(60, 100), "handtuch": Vector2(160, 200),
@@ -51,7 +49,6 @@ var _drops := 0
 var _pulse: Tween
 var _hand: HintHand
 var _dots: StepDots
-var _badge: BigButton
 var _next: BigButton
 var _shelf_normal: StyleBox
 var _shelf_yellow: StyleBox
@@ -69,10 +66,6 @@ func _open() -> void:
 	view = FurView.new(dog, fur)
 	add_picture("wanne", Rect2(290, 806, 1340, 353)).stretch_mode = TextureRect.STRETCH_SCALE
 	_add_shelf()
-	_badge = (load("res://scenes/ui/adult_badge.tscn") as PackedScene).instantiate() as BigButton
-	_badge.position = Vector2(1650, 250)
-	stage.add_child(_badge)
-	_badge.pressed.connect(Voice.say_phrase.bind("mit_erwachsenen"))
 	_next = add_button("symbol_weiter", Rect2(1620, 560, 240, 240), _leave)
 	_next.hide()
 	_held = TextureRect.new()
@@ -195,7 +188,6 @@ func _start_step(new_step: Step) -> void:
 	_dots.show_step(Step.DONE, step)
 	_dots.position = Vector2((banner.size.x - _dots.custom_minimum_size.x) / 2.0, 138)
 	_dots.size = _dots.custom_minimum_size
-	_badge.visible = ADULT_STEPS.has(step)
 	_say(STEP_TEXTS[step])
 	_mark_cells()
 	if step == Step.DONE:
@@ -458,8 +450,8 @@ func _touch_down(finger: int, at: Vector2) -> void:
 			choose_tool(key)
 			_grab(finger, at)
 			return
-	# The buttons at the top and the badge have their own touches.
-	if at.y < 222.0 or (_badge.visible and _badge.get_rect().has_point(at)) or (_next.visible and _next.get_rect().has_point(at)):
+	# The buttons at the top and the arrow have their own touches.
+	if at.y < 222.0 or (_next.visible and _next.get_rect().has_point(at)):
 		return
 	_grab(finger, at)
 
