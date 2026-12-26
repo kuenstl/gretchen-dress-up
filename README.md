@@ -64,7 +64,8 @@ Die sieben Orte (`ort_...`) sind gemalt: mit Gemini nach diesen Zeichnungen gema
 Auch Gretchen ist mit Gemini gemalt, in genau demselben Umriss wie die Zeichnungen, damit das Gewand passt: `koerper`, `schwanz`, `kopf`,
 `ohr_links`, `ohr_rechts`, `brauen`, `franse_...` und `zottel_...`. Ebenso alles, was sie anzieht (Hals, Gewand, Schuhe, Hüte, Brillen),
 die Werkzeuge, `wanne`, `packerl`, `packerl_deckel`, `gatsch_...`, `blatt_...`, `klette`, `zweigerl`, `app_symbol` und `app_symbol_vordergrund`.
-Diese Namen ebenfalls nicht mit `tools/render_art.mjs` aufrufen. Augen, Mund, Schaum und Knöpfe sind noch die Zeichnungen.
+Auch `augen_offen`, `mund_...`, `schaum_...`, `seifenblase`, `tropfen`, `herz`, `haarschnipsel`, `symbol_wanne`, `symbol_kasten` und `symbol_album`
+sind gemalt. Diese Namen ebenfalls nicht mit `tools/render_art.mjs` aufrufen. Die übrigen Knöpfe und kleinen Effekte sind noch die Zeichnungen.
 
 Beim Anziehen stehen Gretchens Pfoten 915 Pixel unter dem oberen Bildrand. Der Boden eines Ortes muss darüber beginnen, sonst schwebt sie.
 
@@ -149,5 +150,5 @@ Eigene Aufnahmen gehen genauso (`.ogg`, `.mp3` oder `.wav`). Sie werden nie ver�
 ## 5. Lizenz
 
 Die Schrift Andika von SIL International steht unter der Open Font License (`fonts/OFL.txt`). Alle Bilder und Geräusche wurden eigens
-für dieses Spiel und „Meine kleine Küche“ gemacht, die Orte, Gretchens Fell, ihr Gewand und die Sachen zum Baden mit Hilfe von Gemini (Google). Ausnahme ist das Schmatzen (`mampfen`): Es ist aus der gemeinfreien Aufnahme
+für dieses Spiel und „Meine kleine Küche“ gemacht, die meisten Bilder mit Hilfe von Gemini (Google). Ausnahme ist das Schmatzen (`mampfen`): Es ist aus der gemeinfreien Aufnahme
 [Lip smack](https://commons.wikimedia.org/wiki/File:Lip_smack.ogg) von mastermesh (PDSounds) geschnitten.
