@@ -58,6 +58,8 @@ Alle Bilder liegen in `art/`. **Gleicher Dateiname, gleiche Bildgröße, fertig.
 | `symbol_...`, `app_symbol...` | Knöpfe, App-Symbol | |
 
 Die Originale der Platzhalter liegen als SVG in `art_source/` und werden von `tools/draw_art.py` gezeichnet.
+Die sieben Orte (`ort_...`) sind gemalt: mit Gemini nach diesen Zeichnungen gemacht und auf 1920x1200 zugeschnitten. Deshalb
+`node tools/render_art.mjs ort_...` nicht aufrufen, es würde sie überschreiben.
 
 ## 4. Stimme
 
@@ -141,5 +143,5 @@ Eigene Aufnahmen gehen genauso (`.ogg`, `.mp3` oder `.wav`). Sie werden nie ver�
 ## 5. Lizenz
 
 Die Schrift Andika von SIL International steht unter der Open Font License (`fonts/OFL.txt`). Alle Bilder und Geräusche wurden eigens
-für dieses Spiel und „Meine kleine Küche“ gemacht. Ausnahme ist das Schmatzen (`mampfen`): Es ist aus der gemeinfreien Aufnahme
+für dieses Spiel und „Meine kleine Küche“ gemacht, die sieben Orte mit Hilfe von Gemini (Google). Ausnahme ist das Schmatzen (`mampfen`): Es ist aus der gemeinfreien Aufnahme
 [Lip smack](https://commons.wikimedia.org/wiki/File:Lip_smack.ogg) von mastermesh (PDSounds) geschnitten.
