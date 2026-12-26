@@ -62,7 +62,7 @@ Die Originale der Platzhalter liegen als SVG in `art_source/` und werden von `to
 ## 4. Stimme
 
 Fehlt eine Datei in `audio/voice/`, liest die deutsche Stimme des Geräts vor. Gibt es auch die nicht, bleibt es still.
-**Im Moment gibt es noch keine Dateien.** Ingrid (Azure, österreichisch) spricht alles, was in dieser Tabelle steht und noch fehlt:
+Alle Sätze dieser Tabelle hat Ingrid (Azure, österreichisch) gesprochen. Nach einer Textänderung die alte Datei löschen, dann wird nur das Fehlende neu gemacht:
 
 ```bash
 az login
