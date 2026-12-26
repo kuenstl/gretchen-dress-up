@@ -19,7 +19,9 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-VOICE = "de-AT-Ingrid:DragonLatestNeural"
+# Not the newer "de-AT-Ingrid:DragonLatestNeural": it speaks many languages and says some words the English way,
+# even with <lang xml:lang="de-AT">. This one only speaks German.
+VOICE = "de-AT-IngridNeural"
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "audio" / "voice"
 LIST = ROOT / "tests" / "generated_voices.sha256"
