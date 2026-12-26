@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Garment" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/garment.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "ort_markt"
+title = "Der Christkindlmarkt"
+slot = &"ort"
+order = 6
+present = 15
