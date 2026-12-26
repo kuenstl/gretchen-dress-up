@@ -61,6 +61,10 @@ Die Originale der Platzhalter liegen als SVG in `art_source/` und werden von `to
 Die sieben Orte (`ort_...`) sind gemalt: mit Gemini nach diesen Zeichnungen gemacht und auf 1920x1200 zugeschnitten. Deshalb
 `node tools/render_art.mjs ort_...` nicht aufrufen, es würde sie überschreiben.
 
+Auch Gretchen ist mit Gemini gemalt, in genau demselben Umriss wie die Zeichnungen, damit das Gewand passt: `koerper`, `schwanz`, `kopf`,
+`ohr_links`, `ohr_rechts`, `brauen`, `franse_...` und `zottel_...`. Diese Namen ebenfalls nicht mit `tools/render_art.mjs` aufrufen.
+Augen und Mund sind noch die Zeichnungen.
+
 ## 4. Stimme
 
 Fehlt eine Datei in `audio/voice/`, liest die deutsche Stimme des Geräts vor. Gibt es auch die nicht, bleibt es still.
@@ -143,5 +147,5 @@ Eigene Aufnahmen gehen genauso (`.ogg`, `.mp3` oder `.wav`). Sie werden nie ver�
 ## 5. Lizenz
 
 Die Schrift Andika von SIL International steht unter der Open Font License (`fonts/OFL.txt`). Alle Bilder und Geräusche wurden eigens
-für dieses Spiel und „Meine kleine Küche“ gemacht, die sieben Orte mit Hilfe von Gemini (Google). Ausnahme ist das Schmatzen (`mampfen`): Es ist aus der gemeinfreien Aufnahme
+für dieses Spiel und „Meine kleine Küche“ gemacht, die sieben Orte und Gretchens Fell mit Hilfe von Gemini (Google). Ausnahme ist das Schmatzen (`mampfen`): Es ist aus der gemeinfreien Aufnahme
 [Lip smack](https://commons.wikimedia.org/wiki/File:Lip_smack.ogg) von mastermesh (PDSounds) geschnitten.
