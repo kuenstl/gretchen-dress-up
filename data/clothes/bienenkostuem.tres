@@ -8,4 +8,4 @@ id = "bienenkostuem"
 title = "Das Bienenkostüm"
 slot = &"koerper"
 order = 6
-present = 2
+present = 3

@@ -8,4 +8,4 @@ id = "sternbrille"
 title = "Die Sternderlbrille"
 slot = &"brille"
 order = 4
-present = 9
+present = 10
