@@ -22,7 +22,6 @@ The developer works on Ubuntu.
   The files are made by `tools/make_voices.py` (Azure, Austrian voice Ingrid) from the table in `README.md`. It costs a little money, so ask first.
 - Touch targets at least 160 px. Generous gesture tolerance: at 82 % the game does the rest. Instant picture and sound feedback.
 - If she makes no progress for 5 seconds, an animated hand shows the gesture.
-- Hair dryer and scissors show the "Mit Erwachsenen" symbol.
 
 ## Technical rules
 - Compatibility renderer, 1920x1200 viewport, stretch `canvas_items`, aspect `expand`.

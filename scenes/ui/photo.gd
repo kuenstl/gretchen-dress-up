@@ -36,6 +36,7 @@ func _init(photo: Dictionary, width: float) -> void:
 	window.add_child(place)
 	var dog := Gretchen.new()
 	dog.is_alive = false
+	dog.laugh()
 	dog.position = (Kasten.DOG_AT - VIEW.position) * factor
 	dog.scale = Vector2.ONE * Kasten.DOG_SCALE * factor
 	dog.wear_all(outfit)

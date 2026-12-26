@@ -63,6 +63,7 @@ offset_left = 24.0
 offset_top = 36.0
 offset_right = 194.0
 offset_bottom = 206.0
+theme_type_variation = &"CardButton"
 script = ExtResource("2")
 picture = "symbol_haus"
 
@@ -73,5 +74,6 @@ offset_left = 1726.0
 offset_top = 36.0
 offset_right = 1896.0
 offset_bottom = 206.0
+theme_type_variation = &"CardButton"
 script = ExtResource("2")
 picture = "symbol_vorlesen"

@@ -131,6 +131,11 @@ func be_happy(amount := 1.0) -> void:
 	_joy = maxf(_joy, amount)
 
 
+## For photos, where nothing moves.
+func laugh() -> void:
+	_set_picture(_mouth, "mund_offen")
+
+
 func shut_eyes(seconds: float) -> void:
 	_eyes_shut = maxf(_eyes_shut, seconds)
 

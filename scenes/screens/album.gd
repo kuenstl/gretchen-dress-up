@@ -16,7 +16,7 @@ func _open() -> void:
 	background.modulate = Color(1.0, 0.94, 0.86)
 	_back = add_button("symbol_zurueck", Rect2(24, 600, 170, 190), _turn_page.bind(-1))
 	_forward = add_button("symbol_weiter", Rect2(1726, 600, 170, 190), _turn_page.bind(1))
-	add_button("symbol_kasten", Rect2(24, 226, 170, 170), go.bind(&"kasten"))
+	add_button("symbol_kasten", Rect2(24, 226, 170, 170), go.bind(&"kasten")).theme_type_variation = &"CardButton"
 	_show_page()
 	if SaveGame.photos.is_empty():
 		var dog := add_dog(Vector2(420, 300), 0.74)

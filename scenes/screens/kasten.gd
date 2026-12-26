@@ -6,6 +6,7 @@ const DOG_SCALE := 0.7
 const SHELF := Rect2(214, 930, 1490, 258)
 const ON_A_PAGE := 5
 const PULLED := 60.0
+const BEHIND_PHOTO := Color(0.42, 0.4, 0.48)
 
 var dog: Gretchen
 var slot: StringName = &"kopf"
@@ -34,8 +35,8 @@ func _open() -> void:
 	dog = add_dog(DOG_AT, DOG_SCALE)
 	dog.wear_all(outfit)
 	add_button("symbol_foto", Rect2(1500, 36, 196, 196), take_photo)
-	add_button("symbol_ausziehen", Rect2(24, 416, 170, 170), undress)
-	add_button("symbol_album", Rect2(24, 606, 170, 170), go.bind(&"album"))
+	add_button("symbol_ausziehen", Rect2(24, 416, 170, 170), undress).theme_type_variation = &"CardButton"
+	add_button("symbol_album", Rect2(24, 606, 170, 170), go.bind(&"album")).theme_type_variation = &"CardButton"
 	for i in Wardrobe.SLOTS.size():
 		var name_of_slot := Wardrobe.SLOTS[i]
 		_slots[name_of_slot] = add_button("symbol_" + name_of_slot, Rect2(1722, 14 + i * 197, 184, 184), _choose_slot.bind(name_of_slot))
@@ -187,8 +188,11 @@ func take_photo() -> void:
 	photo.z_index = 25
 	stage.add_child(photo)
 	tell("foto_gemacht")
+	# Everything behind the photo gets darker, so that it stands out from the real Gretchen.
+	_dim(BEHIND_PHOTO, 0.2)
 	var tween := photo.create_tween()
 	tween.tween_interval(1.7)
+	tween.tween_callback(_dim.bind(Color.WHITE, 0.5))
 	tween.tween_property(photo, "scale", Vector2(0.12, 0.12), 0.5).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
 	tween.parallel().tween_property(photo, "position", Vector2(109, 691) - photo.size / 2.0, 0.5).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
 	tween.tween_callback(func() -> void:
@@ -196,6 +200,11 @@ func take_photo() -> void:
 		Sfx.play("fertig")
 		dog.bark()
 		photo.queue_free())
+
+
+func _dim(colour: Color, seconds: float) -> void:
+	for thing: CanvasItem in [background, dog]:
+		thing.create_tween().tween_property(thing, "modulate", colour, seconds)
 
 
 # --- Pulling a piece onto the dog, and stroking her ---

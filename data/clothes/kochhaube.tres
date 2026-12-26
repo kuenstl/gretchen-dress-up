@@ -8,4 +8,4 @@ id = "kochhaube"
 title = "Die Kochhaube"
 slot = &"kopf"
 order = 7
-present = 8
+present = 9

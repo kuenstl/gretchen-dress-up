@@ -58,6 +58,16 @@ Alle Bilder liegen in `art/`. **Gleicher Dateiname, gleiche Bildgröße, fertig.
 | `symbol_...`, `app_symbol...` | Knöpfe, App-Symbol | |
 
 Die Originale der Platzhalter liegen als SVG in `art_source/` und werden von `tools/draw_art.py` gezeichnet.
+Die sieben Orte (`ort_...`) sind gemalt: mit Gemini nach diesen Zeichnungen gemacht und auf 1920x1200 zugeschnitten. Deshalb
+`node tools/render_art.mjs ort_...` nicht aufrufen, es würde sie überschreiben.
+
+Auch Gretchen ist mit Gemini gemalt, in genau demselben Umriss wie die Zeichnungen, damit das Gewand passt: `koerper`, `schwanz`, `kopf`,
+`ohr_links`, `ohr_rechts`, `brauen`, `franse_...` und `zottel_...`. Ebenso alles, was sie anzieht (Hals, Gewand, Schuhe, Hüte, Brillen),
+die Werkzeuge, `wanne`, `packerl`, `packerl_deckel`, `gatsch_...`, `blatt_...`, `klette`, `zweigerl`, `app_symbol` und `app_symbol_vordergrund`.
+Auch `augen_offen`, `mund_...`, `schaum_...`, `seifenblase`, `tropfen`, `herz`, `haarschnipsel`, `symbol_wanne`, `symbol_kasten` und `symbol_album`
+sind gemalt. Diese Namen ebenfalls nicht mit `tools/render_art.mjs` aufrufen. Die übrigen Knöpfe und kleinen Effekte sind noch die Zeichnungen.
+
+Beim Anziehen stehen Gretchens Pfoten 915 Pixel unter dem oberen Bildrand. Der Boden eines Ortes muss darüber beginnen, sonst schwebt sie.
 
 ## 4. Stimme
 
@@ -88,7 +98,6 @@ Eigene Aufnahmen gehen genauso (`.ogg`, `.mp3` oder `.wav`). Sie werden nie ver�
 | `bad_schere` | Sie sieht ja nichts! Schneid die langen Haare ab! |
 | `bad_leckerli` | Brav, Gretchen! Gib ihr ein Leckerli! |
 | `bad_fertig` | Sauber und flauschig! Gretchen ist fertig. |
-| `mit_erwachsenen` | Mit Erwachsenen |
 | `packerl_zu` | Ein Packerl für Gretchen! Mach es auf! |
 | `packerl_offen` | Das hängt jetzt in deinem Kasten! |
 | `noch_eingepackt` | Noch eingepackt! Bade Gretchen, dann bekommst du ein Packerl. |
@@ -141,5 +150,5 @@ Eigene Aufnahmen gehen genauso (`.ogg`, `.mp3` oder `.wav`). Sie werden nie ver�
 ## 5. Lizenz
 
 Die Schrift Andika von SIL International steht unter der Open Font License (`fonts/OFL.txt`). Alle Bilder und Geräusche wurden eigens
-für dieses Spiel und „Meine kleine Küche“ gemacht. Ausnahme ist das Schmatzen (`mampfen`): Es ist aus der gemeinfreien Aufnahme
+für dieses Spiel und „Meine kleine Küche“ gemacht, die meisten Bilder mit Hilfe von Gemini (Google). Ausnahme ist das Schmatzen (`mampfen`): Es ist aus der gemeinfreien Aufnahme
 [Lip smack](https://commons.wikimedia.org/wiki/File:Lip_smack.ogg) von mastermesh (PDSounds) geschnitten.

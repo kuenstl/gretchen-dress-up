@@ -8,4 +8,4 @@ id = "lederhose"
 title = "Die Lederhose"
 slot = &"koerper"
 order = 7
-present = 6
+present = 7

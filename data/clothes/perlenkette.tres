@@ -8,4 +8,4 @@ id = "perlenkette"
 title = "Die Perlenkette"
 slot = &"hals"
 order = 5
-present = 5
+present = 6

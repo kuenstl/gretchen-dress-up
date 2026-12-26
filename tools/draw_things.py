@@ -201,7 +201,6 @@ def symbols():
     g("album", path("M40 40 H200 Q216 40 216 56 V216 H56 Q40 216 40 200Z", RED, LINE, 13) + rect(76, 74, 112, 100, WHITE, LINE, 9) + path("M84 166 L118 118 L140 144 L156 128 L180 166Z", LEAF, LINE, 7) + circle(158, 100, 10, YELLOW, LINE, 6))
     g("foto", path("M92 74 L108 44 H164 L180 74Z", STEEL, LINE, 12) + rect(28, 72, 200, 140, WHITE, LINE, 13, 24) + path("M34 114 H222", "none", RED, 16) + circle(134, 146, 48, "#5a6a72", LINE, 12) + circle(134, 146, 26, SKY, LINE, 8) + circle(200, 96, 9, YELLOW, LINE, 6))
     g("fertig", path("M50 134 L104 190 L208 70", "none", LINE, 52) + path("M50 134 L104 190 L208 70", "none", "#6dbb4a", 28))
-    g("erwachsene", circle(94, 70, 38, "#f3c39c", LINE, 11) + path("M34 226 C34 150 60 126 94 126 C128 126 154 150 154 226Z", GREEN, LINE, 12) + circle(178, 124, 28, "#f3c39c", LINE, 11) + path("M132 226 C132 180 150 164 178 164 C206 164 226 180 226 226Z", RED, LINE, 12))
     g("kopf", shape("M46 172 C46 70 210 70 210 172Z", RED, path("M88 90 V180 M128 70 V180 M168 90 V180", "none", DARK_RED, 7), 12) + rect(32, 160, 192, 46, WHITE, LINE, 12, 20) + circle(128, 70, 26, WHITE, LINE, 11))
     g("brille", path("M26 104 L14 84 M230 104 L242 84 M112 122 Q128 108 144 122", "none", LINE, 15) + circle(70, 134, 46, "#3a4a55", LINE, 13) + circle(186, 134, 46, "#3a4a55", LINE, 13) + path("M52 138 L72 112 M168 138 L188 112", "none", "#fff", 9))
     g("hals", bow(128, 124, 1.12, RED, DARK_RED, 0, dots=True))
