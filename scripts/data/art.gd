@@ -34,7 +34,8 @@ static func pixels(source: Texture2D, size: Vector2i) -> Image:
 		image.decompress()
 	image.clear_mipmaps()
 	image.convert(Image.FORMAT_RGBA8)
-	image.resize(size.x, size.y, Image.INTERPOLATE_BILINEAR)
+	# Lanczos looks at all pixels of an area. With bilinear, one painted hair would decide about its colour.
+	image.resize(size.x, size.y, Image.INTERPOLATE_LANCZOS)
 	return image
 
 
