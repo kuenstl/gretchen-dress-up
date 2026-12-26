@@ -1,0 +1,159 @@
+name: Testen und veröffentlichen
+
+# main: test, then publish the website and build the APK. Pull requests: the same without publishing.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  GODOT_VERSION: "4.8"
+  # Fingerprint of the key in the secret ANDROID_DEBUG_KEYSTORE. Not secret. Another key would force
+  # an uninstall on the tablet, and the clothes and photos would be lost. The same key as for "Meine kleine Küche".
+  KEY_FINGERPRINT: 8f0122cfc08e605c155ff654f420874db698f1530a3fd7829a6408540fcf5824
+
+jobs:
+  privacy:
+    # Red until the developer has looked at new pictures and sounds, see CLAUDE.md. Nothing is published before.
+    name: Nichts Privates
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Nothing private in the repository
+        env:
+          PRIVATE_WORDS: ${{ secrets.PRIVATE_WORDS }}
+        run: tests/check_private.sh
+
+  test:
+    name: Tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/godot
+        with:
+          version: ${{ env.GODOT_VERSION }}
+      - name: Run all checks
+        run: tests/run_all.sh godot "$RUNNER_TEMP/test-output/logs"
+      - name: Screenshots
+        if: ${{ !cancelled() }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri libxcursor1 libxinerama1 libxi6 libxrandr2 >/dev/null
+          out="$RUNNER_TEMP/test-output"
+          mkdir -p "$out/screenshots"
+          godot --headless --import >/dev/null 2>&1
+          for part in bath clothes album; do
+            xvfb-run -a -s "-screen 0 1920x1200x24" timeout 600 godot --rendering-driver opengl3 --resolution 1920x1200 --position 0,0 \
+              --fixed-fps 60 res://tests/run_tests.tscn -- --part=$part "--shots=$out/screenshots" 2>&1 | tee "$out/logs/screenshots_$part.log"
+            grep -q "checks, 0 failed" "$out/logs/screenshots_$part.log"
+            ! grep -q "SCRIPT ERROR" "$out/logs/screenshots_$part.log"
+          done
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: tests-und-bilder
+          path: ${{ runner.temp }}/test-output
+          retention-days: 14
+
+  web:
+    name: Website bauen
+    needs: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/godot
+        with:
+          version: ${{ env.GODOT_VERSION }}
+      - name: Export without threads
+        run: |
+          godot --headless --import >/dev/null 2>&1
+          mkdir -p build/web
+          godot --headless --export-release Web build/web/index.html
+          # Godot does not always report a failed export.
+          for file in index.html index.js index.wasm index.pck; do test -s "build/web/$file"; done
+          grep -q 'GODOT_THREADS_ENABLED = false' build/web/index.html
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: build/web
+
+  publish:
+    name: Website veröffentlichen
+    # Starts as soon as GitHub Pages is switched on: Settings > Pages > Source: GitHub Actions.
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && github.event.repository.has_pages
+    needs: [test, web, privacy]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v5
+
+  apk:
+    name: APK für das Tablet
+    needs: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/godot
+        with:
+          version: ${{ env.GODOT_VERSION }}
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Key for signing
+        id: key
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_DEBUG_KEYSTORE }}
+        run: |
+          if [ -n "$KEYSTORE" ]; then
+            printf %s "$KEYSTORE" | tr -d '[:space:]' | base64 -d >"$RUNNER_TEMP/debug.keystore"
+            echo "fingerprint=$KEY_FINGERPRINT" >>"$GITHUB_OUTPUT"
+          else
+            # Without the real key the app is only built and checked, not handed out: every new key would force an uninstall.
+            echo "::warning::Secret ANDROID_DEBUG_KEYSTORE is missing, so there is no APK to download. Use the same key as for the cooking game."
+            keytool -genkeypair -keystore "$RUNNER_TEMP/debug.keystore" -storepass android -keypass android -alias androiddebugkey \
+              -keyalg RSA -validity 30 -dname "CN=Test" 2>/dev/null
+          fi
+      - name: Android tools
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-36" "build-tools;36.1.0" >/dev/null
+          mkdir -p ~/.config/godot
+          printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/android_sdk_path = "%s"\nexport/android/java_sdk_path = "%s"\n' \
+            "$ANDROID_HOME" "$JAVA_HOME" >~/.config/godot/editor_settings-4.8.tres
+      - name: Export
+        env:
+          GODOT_ANDROID_KEYSTORE_DEBUG_PATH: ${{ runner.temp }}/debug.keystore
+          GODOT_ANDROID_KEYSTORE_DEBUG_USER: androiddebugkey
+          GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
+        run: |
+          godot --headless --import >/dev/null 2>&1
+          mkdir -p build
+          godot --headless --install-android-build-template --export-debug Android build/gretchen.apk
+          test -s build/gretchen.apk
+      - name: Look into the APK
+        run: tests/check_apk.sh build/gretchen.apk "$ANDROID_HOME/build-tools/36.1.0" "${{ steps.key.outputs.fingerprint }}"
+      - uses: actions/upload-artifact@v7
+        if: ${{ steps.key.outputs.fingerprint != '' }}
+        with:
+          name: gretchen-apk
+          path: build/gretchen.apk
+          retention-days: 30
+          if-no-files-found: error
