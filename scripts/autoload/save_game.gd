@@ -44,6 +44,12 @@ func add_photo(photo: Dictionary) -> void:
 	_save()
 
 
+func remove_photo(index: int) -> void:
+	if index >= 0 and index < photos.size():
+		photos.remove_at(index)
+		_save()
+
+
 func load_progress() -> void:
 	_opened.clear()
 	photos.clear()

@@ -9,6 +9,7 @@ Privat, ohne Internet, ohne Werbung, ohne Zeitdruck und ohne Verlieren.
 - **Packerl:** Nach jedem Bad gibt es etwas Neues für den Kasten.
 - **Anziehen:** Hauben, Brillen, Halstücher, Gewand, Schuhe und sechs Orte. Antippen oder auf Gretchen ziehen.
 - **Album:** Mit dem Fotoapparat Bilder machen. Ein Tipp auf ein Foto zieht Gretchen wieder so an.
+  Mit dem Mistkübel kommt ein Foto wieder weg. Das Spiel fragt vorher nach.
 - **Streicheln:** Geht überall.
 
 Gebaut mit Godot 4.8 und GDScript für das Samsung Galaxy Tab A11+ (11 Zoll, 1920x1200, Querformat).
@@ -72,7 +73,8 @@ Beim Anziehen stehen Gretchens Pfoten 915 Pixel unter dem oberen Bildrand. Der B
 ## 4. Stimme
 
 Fehlt eine Datei in `audio/voice/`, liest die deutsche Stimme des Geräts vor. Gibt es auch die nicht, bleibt es still.
-Alle Sätze dieser Tabelle hat Ingrid (Azure, österreichisch) gesprochen. Nach einer Textänderung die alte Datei löschen, dann wird nur das Fehlende neu gemacht:
+Die Sätze dieser Tabelle hat Ingrid (Azure, österreichisch) gesprochen. Noch ohne Datei: `album_kuebel`, `album_frage`,
+`schild_behalten`, `schild_wegwerfen` und `foto_weg`. Nach einer Textänderung die alte Datei löschen, dann wird nur das Fehlende neu gemacht:
 
 ```bash
 az login
@@ -106,6 +108,11 @@ Eigene Aufnahmen gehen genauso (`.ogg`, `.mp3` oder `.wav`). Sie werden nie ver�
 | `foto_gemacht` | Klick! Das Foto ist im Album. |
 | `album_offen` | Das sind deine Fotos von Gretchen! |
 | `album_leer` | Noch kein Foto da. Zieh Gretchen an und mach eines! |
+| `album_kuebel` | Welches Foto soll in den Mistkübel? |
+| `album_frage` | Soll dieses Foto wirklich weg? |
+| `schild_behalten` | Behalten |
+| `schild_wegwerfen` | Wegwerfen |
+| `foto_weg` | Schwupp, das Foto ist weg! |
 | `haube` | Die Haube |
 | `strohhut` | Der Strohhut |
 | `mascherl_kopf` | Das Haarmascherl |
