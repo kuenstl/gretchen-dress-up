@@ -65,7 +65,7 @@ Die sieben Orte (`ort_...`) sind gemalt: mit Gemini nach diesen Zeichnungen gema
 Auch Gretchen ist mit Gemini gemalt, in genau demselben Umriss wie die Zeichnungen, damit das Gewand passt: `koerper`, `schwanz`, `kopf`,
 `ohr_links`, `ohr_rechts`, `brauen`, `franse_...` und `zottel_...`. Ebenso alles, was sie anzieht (Hals, Gewand, Schuhe, Hüte, Brillen),
 die Werkzeuge, `wanne`, `packerl`, `packerl_deckel`, `gatsch_...`, `blatt_...`, `klette`, `zweigerl`, `app_symbol` und `app_symbol_vordergrund`.
-Auch `augen_offen`, `mund_...`, `schaum_...`, `seifenblase`, `tropfen`, `herz`, `haarschnipsel`, `symbol_wanne`, `symbol_kasten` und `symbol_album`
+Auch `augen_offen`, `mund_...`, `schaum_...`, `seifenblase`, `tropfen`, `herz`, `haarschnipsel`, `symbol_wanne`, `symbol_kasten`, `symbol_album` und `symbol_kuebel`
 sind gemalt. Diese Namen ebenfalls nicht mit `tools/render_art.mjs` aufrufen. Die übrigen Knöpfe und kleinen Effekte sind noch die Zeichnungen.
 
 Beim Anziehen stehen Gretchens Pfoten 915 Pixel unter dem oberen Bildrand. Der Boden eines Ortes muss darüber beginnen, sonst schwebt sie.
