@@ -211,6 +211,7 @@ def symbols():
     hand = "M100 236 C70 200 44 170 34 142 C32 122 56 118 68 134 L92 160 V44 C92 14 132 14 132 44 V116 C140 104 164 106 166 122 C176 112 198 116 200 132 C212 126 228 134 226 150 C226 190 214 214 200 236Z"
     g("hand", path(hand, "#f3c39c", LINE, 12) + path("M106 40 V56", "none", "#ffe6d2", 9))
     g("streicheln", move(path(hand, "#f3c39c", LINE, 14), 50, 52, 0, .8) + heart(62, 60, 72, "#ee6f86", LINE, 10))
+    g("kuebel", path("M104 50 V30 H152 V50", "none", LINE, 15) + shape("M52 82 H204 L188 226 Q187 236 177 236 H79 Q69 236 68 226Z", LEAF, path("M96 100 L102 222 M128 100 V222 M160 100 L154 222", "none", DARK_GREEN, 11), 13) + rect(32, 50, 192, 36, GREEN, LINE, 13, 14))
 
 
 def app():

@@ -96,6 +96,12 @@ func _test_save() -> void:
 	_check(SaveGame.has_opened("krone"), "present is still there after loading")
 	_check(Wardrobe.clean_outfit(SaveGame.outfit).get(&"kopf") == "krone", "outfit is still there after loading")
 	_check(SaveGame.photos.size() == 2 and SaveGame.photos[0].get("kopf") == "krone", "the newest photo comes first")
+	SaveGame.remove_photo(5)
+	SaveGame.remove_photo(-1)
+	_check(SaveGame.photos.size() == 2, "a photo that does not exist cannot be removed")
+	SaveGame.remove_photo(0)
+	SaveGame.load_progress()
+	_check(SaveGame.photos.size() == 1 and SaveGame.photos[0].get("kopf") == "haube", "only the chosen photo is gone, also after loading")
 	var full := FullTablet.new()
 	full.path = _save_path
 	full.load_progress()
@@ -314,6 +320,46 @@ func _test_album() -> void:
 	await _tap(Vector2(218 + 742, 460))
 	_check(_name() == &"kasten", "a photo leads to the wardrobe")
 	_check((_screen() as Preload.Closet).outfit.get(&"koerper", "") == "pullover", "she wears the clothes of the photo")
+	await _throw_photos_away()
+
+
+func _throw_photos_away() -> void:
+	const BIN := Vector2(1811, 1075)
+	const KEEP := Vector2(720, 1040)
+	const THROW := Vector2(1200, 1040)
+	var many := SaveGame.photos.size()
+	await _tap(Vector2(109, 691))
+	await _tap(BIN, 0.3)
+	await _shot("album_kuebel")
+	# Quickly twice on the photo that lies where the answer appears.
+	await _tap(THROW, 0.05)
+	await _tap(THROW, 1.0)
+	_check(_name() == &"album" and SaveGame.photos.size() == many, "a double tap does not throw a photo away")
+	await _shot("album_frage")
+	await _tap(KEEP)
+	_check(SaveGame.photos.size() == many, "she can keep the photo")
+	var second := SaveGame.photos[1]
+	var third := SaveGame.photos[2]
+	await _tap(Vector2(218 + 742, 460), 1.0)
+	await _tap(THROW, 0.25)
+	await _shot("album_wegwerfen")
+	await _seconds(0.8)
+	_check(SaveGame.photos.size() == many - 1 and not SaveGame.photos.has(second) and SaveGame.photos[1] == third, "exactly the chosen photo is gone")
+	await _tap(BIN, 0.3)
+	await _tap(Vector2(460, 460))
+	_check(_name() == &"kasten" and SaveGame.photos.size() == many - 1, "without the bin a photo leads to the wardrobe again")
+	# Empty the album from the last page on.
+	await _tap(Vector2(109, 691))
+	await _tap(BIN, 0.3)
+	await _tap(Vector2(1811, 695), 0.3)
+	for i in many - 1:
+		await _tap(Vector2(460, 460), 1.0)
+		await _tap(THROW, 1.0)
+		_check(SaveGame.photos.size() == many - 2 - i, "photo %d is gone" % i)
+	await _shot("album_wieder_leer")
+	_check(_name() == &"album" and _screen().banner_text.text == Phrases.text("album_leer"), "the empty album is friendly")
+	await _tap(Vector2(109, 311))
+	_check(_name() == &"kasten", "the empty album leads to the wardrobe")
 
 
 ## Nothing too small, nothing over the edge, no text that does not fit.
@@ -334,6 +380,13 @@ func _test_layout() -> void:
 					_screen().call("_choose_slot", slot)
 					await _frames(2)
 					_look_at_layout("kasten " + slot)
+			if screen == &"album" and state == 1:
+				_screen().call("_switch_bin")
+				await _frames(2)
+				_look_at_layout("album with bin")
+				_screen().call("_tap_photo", 0)
+				await _frames(2)
+				_look_at_layout("album question")
 			_game.queue_free()
 			_game = null
 			await _frames(2)

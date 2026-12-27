@@ -26,6 +26,11 @@ const TEXTS: Dictionary[String, String] = {
 	"foto_gemacht": "Klick! Das Foto ist im Album.",
 	"album_offen": "Das sind deine Fotos von Gretchen!",
 	"album_leer": "Noch kein Foto da. Zieh Gretchen an und mach eines!",
+	"album_kuebel": "Welches Foto soll in den Mistkübel?",
+	"album_frage": "Soll dieses Foto wirklich weg?",
+	"schild_behalten": "Behalten",
+	"schild_wegwerfen": "Wegwerfen",
+	"foto_weg": "Schwupp, das Foto ist weg!",
 }
 
 
